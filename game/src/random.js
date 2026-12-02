@@ -1,0 +1,28 @@
+// A tiny seeded random source (mulberry32) so a fixed ?seed= replays the same
+// meteors, gems and power-ups every time: screenshots stay reproducible and the
+// ?shot= scenes stage the exact same frame on every run.
+export function createRandom(seed) {
+  let a = seed >>> 0;
+  if (a === 0) a = 0x9e3779b9;
+  return {
+    next() {
+      a |= 0;
+      a = (a + 0x6d2b79f5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    },
+    range(min, max) {
+      return min + this.next() * (max - min);
+    },
+    int(min, max) {
+      return Math.floor(this.range(min, max + 1));
+    },
+    pick(list) {
+      return list[Math.floor(this.next() * list.length)];
+    },
+    chance(p) {
+      return this.next() < p;
+    },
+  };
+}
