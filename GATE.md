@@ -28,3 +28,5 @@ Local verification before submit (2 Dec 2026, headless Chromium + Node 24):
   soft-lock a wave when meteors slipped past unshot, so spawning now runs
   until the wave quota is destroyed, capped only by how many rocks share the
   field at once (7 + wave).
+- Gate re-checked after the fix (same run): `main.ts` exit 0, dossier written,
+  all four screenshots re-rendered and re-inspected in this session.
